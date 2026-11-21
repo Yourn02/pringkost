@@ -35,7 +35,7 @@ class AuthenticatedSessionController extends Controller
             return redirect()->intended('/owner/dashboard');
         }
 
-        return redirect()->intended(url('/'));
+        return redirect()->intended(route('user.dashboard'));
     }
 
     /**

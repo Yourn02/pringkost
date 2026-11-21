@@ -13,12 +13,12 @@ use App\Models\Wishlist;
 class User extends Authenticatable
 {
 
-        public function kosts()
+     public function kosts()
     {
         return $this->hasMany(Kost::class);
     }
 
-public function bookings()
+    public function bookings()
     {
         return $this->hasMany(Booking::class, 'user_id');
     }
@@ -41,6 +41,9 @@ public function bookings()
         'name',
         'email',
         'password',
+        'role',
+        'phone',
+        'status',
     ];
 
     /**

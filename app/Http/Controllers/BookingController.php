@@ -23,7 +23,7 @@ class BookingController extends Controller
         $totalPrice = $kost->price * $request->duration_months;
 
         // Simpan data booking
-        Booking::create([
+        $booking = Booking::create([
             'user_id' => Auth::id(),
             'kost_id' => $kost->id,
             'start_date' => $request->start_date,
@@ -31,6 +31,17 @@ class BookingController extends Controller
             'total_price' => $totalPrice,
             'status' => 'pending',
         ]);
+
+        // Notifikasi ke pemilik kost jika ada
+        if ($kost->user) {
+            $kost->user->notify(new \App\Notifications\GeneralNotification([
+                'title' => 'Pesanan Sewa Baru Masuk!',
+                'message' => Auth::user()->name . " mengajukan pemesanan untuk \"{$kost->name}\" selama {$request->duration_months} bulan.",
+                'icon' => 'fa-calendar-check',
+                'type' => 'info',
+                'url' => route('owner.bookings.index'),
+            ]));
+        }
 
         return redirect()->back()->with('success', 'Pengajuan sewa berhasil dikirim! Silakan tunggu konfirmasi.');
     }

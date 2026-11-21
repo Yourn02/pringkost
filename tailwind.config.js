@@ -11,8 +11,30 @@ export default {
 
     theme: {
         extend: {
+            colors: {
+                cream: {
+                    DEFAULT: '#F3EEE3',
+                    light: '#FAF7F2',
+                    dark: '#E5DDD0',
+                },
+                'int-black': {
+                    DEFAULT: '#111111',
+                    soft: '#222222',
+                    muted: '#3A3A3A',
+                },
+                burnt: {
+                    DEFAULT: '#D9541E',
+                    hover: '#B84214',
+                    light: '#FCEEE8',
+                    muted: '#F7DCD0',
+                },
+            },
             fontFamily: {
-                sans: ['Figtree', ...defaultTheme.fontFamily.sans],
+                sans: ['"Plus Jakarta Sans"', ...defaultTheme.fontFamily.sans],
+            },
+            borderRadius: {
+                '2xl': '16px',
+                '3xl': '24px',
             },
         },
     },

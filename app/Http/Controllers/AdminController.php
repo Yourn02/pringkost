@@ -2,67 +2,39 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Kost;
-use App\Models\User;
-use App\Models\Facility;
+use App\Http\Controllers\Admin\AdminDashboardController;
+use App\Http\Controllers\Admin\AdminKostController;
+use App\Http\Controllers\Admin\AdminFacilityController;
 use Illuminate\Http\Request;
 
+/**
+ * Legacy AdminController kept for backward compatibility with existing route references.
+ * Delegating actions to dedicated Admin controllers.
+ */
 class AdminController extends Controller
 {
-    // Dashboard Admin: Menampilkan statistik, daftar kost verifikasi, dan data master
     public function index()
     {
-        // Statistik untuk widget dashboard
-        $totalUsers = User::count();
-        $totalKosts = Kost::count();
-        $pendingKosts = Kost::where('status', 'pending')->latest()->get();
-        $approvedKosts = Kost::where('status', 'approved')->count();
-        
-        $allKosts = Kost::latest()->get();
-        $facilities = Facility::latest()->get();
-        
-        return view('admin.dashboard', compact(
-            'totalUsers', 
-            'totalKosts', 
-            'pendingKosts', 
-            'approvedKosts', 
-            'allKosts', 
-            'facilities'
-        ));
+        return app(AdminDashboardController::class)->index();
     }
 
-    // Setujui (Approve) Listing Kost
     public function approve($id)
     {
-        $kost = Kost::findOrFail($id);
-        $kost->update(['status' => 'approved']);
-
-        return redirect()->back()->with('success', 'Kost berhasil disetujui dan kini tampil secara publik.');
+        return app(AdminKostController::class)->approve($id);
     }
 
-    // Tolak (Reject) Listing Kost
-    public function reject($id)
+    public function reject(Request $request, $id)
     {
-        $kost = Kost::findOrFail($id);
-        $kost->update(['status' => 'rejected']);
-
-        return redirect()->back()->with('success', 'Kost berhasil ditolak.');
+        return app(AdminKostController::class)->reject($request, $id);
     }
 
-    // Tambah Fasilitas Master Baru
     public function storeFacility(Request $request)
     {
-        $request->validate(['name' => 'required|string|max:255|unique:facilities']);
-        
-        Facility::create(['name' => $request->name]);
-
-        return redirect()->back()->with('success', 'Fasilitas baru berhasil ditambahkan.');
+        return app(AdminFacilityController::class)->store($request);
     }
 
-    // Hapus Fasilitas Master
     public function destroyFacility($id)
     {
-        Facility::findOrFail($id)->delete();
-        return redirect()->back()->with('success', 'Fasilitas berhasil dihapus.');
+        return app(AdminFacilityController::class)->destroy($id);
     }
 }

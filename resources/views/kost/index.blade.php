@@ -2,28 +2,42 @@
 
 @section('content')
 <div class="container py-5">
-    <div class="row mb-4">
-        <div class="col-md-12">
-            <h2 class="fw-bold">Cari Kost Idaman Anda</h2>
-            <p class="text-muted">Temukan pilihan kost terbaik dengan fasilitas lengkap di Pringsewu.</p>
+    <!-- Hero / Header Section -->
+    <div class="row mb-5 align-items-center">
+        <div class="col-lg-8">
+            <span class="badge px-3 py-2 rounded-pill fw-bold mb-3" style="background-color: var(--pk-burnt-light); color: var(--pk-burnt); font-size: 0.85rem;">
+                <i class="fa-solid fa-graduation-cap me-1"></i> Area Pringsewu
+            </span>
+            <h1 class="display-5 fw-extrabold text-dark mb-2" style="letter-spacing: -1px;">
+                Temukan Kost Nyaman di <span style="color: var(--pk-burnt);">Pringsewu</span>
+            </h1>
+            <p class="lead text-muted mb-0" style="font-size: 1.1rem;">
+                Informasi ketersediaan kamar, harga terjangkau, dan kontak langsung ke pemilik kost tanpa perantara.
+            </p>
         </div>
     </div>
 
-    <!-- Form Pencarian & Filter -->
-    <div class="card shadow-sm border-0 mb-4 p-3 bg-light">
+    <!-- Filter & Pencarian Editorial Box -->
+    <div class="card border-0 shadow-sm p-4 mb-5" style="background-color: #FFFFFF; border-radius: 24px; border: 1px solid var(--pk-cream-dark);">
         <form action="{{ route('kost.index') }}" method="GET">
-            <div class="row g-3">
+            <div class="row g-3 align-items-end">
                 <!-- Input Keyword -->
-                <div class="col-md-4">
-                    <label class="form-label fw-bold small">Kata Kunci / Lokasi</label>
-                    <input type="text" name="search" class="form-control" value="{{ request('search') }}"
-                        placeholder="Cth: Nama kost atau kecamatan...">
+                <div class="col-lg-4 col-md-6">
+                    <label class="form-label fw-bold small text-muted text-uppercase mb-1" style="letter-spacing: 0.5px;">Cari Kost / Lokasi</label>
+                    <div class="input-group">
+                        <span class="input-group-text border-0" style="background-color: var(--pk-cream-light); border-top-left-radius: 14px; border-bottom-left-radius: 14px; border: 1.5px solid var(--pk-cream-dark); border-right: none;">
+                            <i class="fa-solid fa-magnifying-glass text-muted"></i>
+                        </span>
+                        <input type="text" name="search" class="form-control form-control-editorial border-start-0" 
+                            style="border-top-left-radius: 0; border-bottom-left-radius: 0;"
+                            value="{{ request('search') }}" placeholder="Nama kost atau jalan...">
+                    </div>
                 </div>
 
-                <!-- Filter Tipe Kost -->
-                <div class="col-md-2">
-                    <label class="form-label fw-bold small">Tipe Kost</label>
-                    <select name="type" class="form-select">
+                <!-- Tipe Kost -->
+                <div class="col-lg-2 col-md-3 col-6">
+                    <label class="form-label fw-bold small text-muted text-uppercase mb-1" style="letter-spacing: 0.5px;">Jenis Kost</label>
+                    <select name="type" class="form-select form-select-editorial">
                         <option value="">Semua Tipe</option>
                         <option value="putra" {{ request('type') == 'putra' ? 'selected' : '' }}>Putra</option>
                         <option value="putri" {{ request('type') == 'putri' ? 'selected' : '' }}>Putri</option>
@@ -31,74 +45,136 @@
                     </select>
                 </div>
 
-                <!-- Filter Harga Minimum -->
-                <div class="col-md-2">
-                    <label class="form-label fw-bold small">Min Harga (Rp)</label>
-                    <input type="number" name="min_price" class="form-control" value="{{ request('min_price') }}"
-                        placeholder="0">
+                <!-- Min Price -->
+                <div class="col-lg-2 col-md-3 col-6">
+                    <label class="form-label fw-bold small text-muted text-uppercase mb-1" style="letter-spacing: 0.5px;">Min Harga (Rp)</label>
+                    <input type="number" name="min_price" class="form-control form-control-editorial" value="{{ request('min_price') }}" placeholder="0">
                 </div>
 
-                <!-- Filter Harga Maksimum -->
-                <div class="col-md-2">
-                    <label class="form-label fw-bold small">Max Harga (Rp)</label>
-                    <input type="number" name="max_price" class="form-control" value="{{ request('max_price') }}"
-                        placeholder="10000000">
+                <!-- Max Price -->
+                <div class="col-lg-2 col-md-6 col-6">
+                    <label class="form-label fw-bold small text-muted text-uppercase mb-1" style="letter-spacing: 0.5px;">Max Harga (Rp)</label>
+                    <input type="number" name="max_price" class="form-control form-control-editorial" value="{{ request('max_price') }}" placeholder="Maksimal">
                 </div>
 
                 <!-- Sorting -->
-                <div class="col-md-2">
-                    <label class="form-label fw-bold small">Urutkan</label>
-                    <select name="sort" class="form-select">
+                <div class="col-lg-2 col-md-6 col-6">
+                    <label class="form-label fw-bold small text-muted text-uppercase mb-1" style="letter-spacing: 0.5px;">Urutan</label>
+                    <select name="sort" class="form-select form-select-editorial">
                         <option value="latest" {{ request('sort') == 'latest' ? 'selected' : '' }}>Terbaru</option>
-                        <option value="price_low" {{ request('sort') == 'price_low' ? 'selected' : '' }}>Harga Termurah
-                        </option>
-                        <option value="price_high" {{ request('sort') == 'price_high' ? 'selected' : '' }}>Harga
-                            Termahal</option>
+                        <option value="price_low" {{ request('sort') == 'price_low' ? 'selected' : '' }}>Termurah</option>
+                        <option value="price_high" {{ request('sort') == 'price_high' ? 'selected' : '' }}>Termahal</option>
                     </select>
                 </div>
             </div>
 
-            <div class="row mt-3">
-                <div class="col-md-12 text-end">
-                    <a href="{{ route('kost.index') }}" class="btn btn-secondary btn-sm me-2">Reset Filter</a>
-                    <button type="submit" class="btn btn-primary btn-sm px-4">Cari Kost</button>
+            <div class="d-flex justify-content-between align-items-center mt-4 pt-3 border-top" style="border-color: var(--pk-cream-dark) !important;">
+                <span class="small text-muted">
+                    Menampilkan total listing yang telah diverifikasi
+                </span>
+                <div class="d-flex gap-2">
+                    <a href="{{ route('kost.index') }}" class="btn btn-neutral btn-sm px-3">
+                        Reset
+                    </a>
+                    <button type="submit" class="btn btn-burnt btn-sm px-4">
+                        <i class="fa-solid fa-filter me-1"></i> Terapkan Filter
+                    </button>
                 </div>
             </div>
         </form>
     </div>
 
-    <!-- Daftar Kartu Kost -->
-    <div class="row">
+    <!-- Grid Kartu Properti Kost (3-4 Kolom Desktop, 1 Kolom Mobile) -->
+    <div class="row g-4">
         @if($kosts->isEmpty())
-        <div class="col-md-12">
-            <div class="alert alert-warning text-center py-4">
-                <h5 class="mb-1">Kost Tidak Ditemukan</h5>
-                <p class="text-muted mb-0">Coba ubah kata kunci atau kriteria filter pencarian Anda.</p>
+        <div class="col-12">
+            <div class="card border-0 text-center py-5 shadow-sm" style="background-color: #FFFFFF; border-radius: 24px;">
+                <div class="py-4">
+                    <i class="fa-regular fa-folder-open display-4 text-muted mb-3"></i>
+                    <h4 class="fw-bold text-dark">Tidak Ada Kost yang Sesuai</h4>
+                    <p class="text-muted">Coba ubah kata kunci atau rentang harga pada filter di atas.</p>
+                    <a href="{{ route('kost.index') }}" class="btn btn-burnt btn-sm px-4">Lihat Semua Kost</a>
+                </div>
             </div>
         </div>
         @else
         @foreach($kosts as $kost)
-        <div class="col-md-4 mb-4">
-            <div class="card h-100 shadow-sm border-0">
-                <!-- Placeholder Gambar jika belum ada multi-foto -->
-                <div class="bg-secondary text-white d-flex align-items-center justify-content-center"
-                    style="height: 200px;">
-                    <span>Foto Kost</span>
+        <div class="col-lg-4 col-md-6">
+            <div class="card h-100 card-editorial">
+                <!-- Foto Kost / Cover Thumbnail -->
+                <div class="position-relative overflow-hidden" style="height: 220px; background-color: var(--pk-cream-dark);">
+                    @if($kost->images->isNotEmpty())
+                        <img src="{{ asset('storage/' . $kost->images->first()->image_path) }}" 
+                             alt="{{ $kost->name }}" 
+                             class="w-100 h-100 object-fit-cover transition-transform">
+                    @else
+                        <div class="w-100 h-100 d-flex flex-column align-items-center justify-content-center text-muted" style="background-color: var(--pk-cream-light);">
+                            <i class="fa-regular fa-image fs-1 mb-2 opacity-50"></i>
+                            <span class="small fw-semibold">Belum Ada Foto</span>
+                        </div>
+                    @endif
+
+                    <!-- Badge Jenis Kost -->
+                    <div class="position-absolute top-0 start-0 m-3">
+                        <span class="badge-editorial badge-type-{{ $kost->type }} text-capitalize shadow-sm">
+                            Kost {{ $kost->type }}
+                        </span>
+                    </div>
+
+                    <!-- Badge Ketersediaan Kamar -->
+                    <div class="position-absolute top-0 end-0 m-3">
+                        @if($kost->available_rooms > 0)
+                            <span class="badge-editorial bg-white text-dark shadow-sm">
+                                <span class="text-success fw-bold">●</span> Sisa {{ $kost->available_rooms }} Kamar
+                            </span>
+                        @else
+                            <span class="badge-editorial bg-danger text-white shadow-sm">
+                                Penuh
+                            </span>
+                        @endif
+                    </div>
                 </div>
-                <div class="card-body">
-                    <span
-                        class="badge bg-{{ $kost->type == 'putra' ? 'primary' : ($kost->type == 'putri' ? 'danger' : 'success') }} text-capitalize mb-2">
-                        Kost {{ $kost->type }}
-                    </span>
-                    <h5 class="card-title fw-bold text-dark">{{ $kost->name }}</h5>
-                    <p class="text-muted small mb-2"><i class="fa-solid fa-location-dot me-1"></i> {{ $kost->address }}
-                    </p>
-                    <h6 class="text-success fw-bold">Rp {{ number_format($kost->price, 0, ',', '.') }} <small
-                            class="text-muted fw-normal">/bulan</small></h6>
-                </div>
-                <div class="card-footer bg-white border-0 pb-3">
-                    <a href="{{ route('kost.show', $kost->id) }}" class="btn btn-outline-primary w-100 btn-sm">Lihat
-                        Detail</a>
+
+                <!-- Body Card -->
+                <div class="card-body p-4 d-flex flex-column justify-content-between">
+                    <div>
+                        <h5 class="fw-extrabold text-dark mb-1 text-truncate" title="{{ $kost->name }}">
+                            {{ $kost->name }}
+                        </h5>
+                        <p class="text-muted small mb-3 text-truncate">
+                            <i class="fa-solid fa-location-dot me-1 text-danger"></i> {{ $kost->address }}
+                        </p>
+
+                        <!-- Fasilitas Tags -->
+                        @if($kost->facilities->isNotEmpty())
+                        <div class="d-flex flex-wrap gap-1 mb-3">
+                            @foreach($kost->facilities->take(3) as $fac)
+                                <span class="badge px-2 py-1 rounded-pill small" style="background-color: var(--pk-cream-light); color: var(--pk-black-muted); font-size: 0.72rem; border: 1px solid var(--pk-cream-dark);">
+                                    {{ $fac->name }}
+                                </span>
+                            @endforeach
+                            @if($kost->facilities->count() > 3)
+                                <span class="badge px-2 py-1 rounded-pill small" style="background-color: var(--pk-cream-light); color: var(--pk-black-muted); font-size: 0.72rem;">
+                                    +{{ $kost->facilities->count() - 3 }}
+                                </span>
+                            @endif
+                        </div>
+                        @endif
+                    </div>
+
+                    <!-- Price & CTA -->
+                    <div class="pt-3 border-top d-flex align-items-center justify-content-between" style="border-color: var(--pk-cream-dark) !important;">
+                        <div>
+                            <span class="text-muted small d-block" style="font-size: 0.75rem;">Mulai dari</span>
+                            <span class="fw-extrabold fs-5" style="color: var(--pk-burnt);">
+                                Rp {{ number_format($kost->price, 0, ',', '.') }}
+                            </span>
+                            <span class="text-muted small">/bln</span>
+                        </div>
+                        <a href="{{ route('kost.show', $kost->id) }}" class="btn btn-burnt btn-sm px-3">
+                            Detail Kost
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -106,8 +182,8 @@
         @endif
     </div>
 
-    <!-- Pagination Links -->
-    <div class="d-flex justify-content-center mt-4">
+    <!-- Pagination -->
+    <div class="d-flex justify-content-center mt-5">
         {{ $kosts->links() }}
     </div>
 </div>

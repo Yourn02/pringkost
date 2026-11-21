@@ -50,7 +50,7 @@ class KostController extends Controller
         }
 
         // Ambil data dengan pagination (9 item per halaman) agar tetap rapi
-        $kosts = $query->paginate(9)->withQueryString();
+        $kosts = $query->paginate(12)->withQueryString();
 
         return view('kost.index', compact('kosts'));
     }
