@@ -70,6 +70,13 @@ class AdminKostController extends Controller
             ]));
         }
 
+            if (! $kost->hasActiveSubscription()) {
+        return back()->with(
+            'error',
+            'Kost "' . $kost->name . '" belum memiliki pembayaran tahunan yang disetujui/aktif.'
+        );
+        }
+
         return redirect()->back()->with('success', "Listing kost \"{$kost->name}\" berhasil disetujui dan kini aktif.");
     }
 

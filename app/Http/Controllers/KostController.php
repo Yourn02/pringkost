@@ -1,23 +1,21 @@
 <?php
 
-// namespace App\Models;
 namespace App\Http\Controllers;
 
 use App\Models\Kost;
-use App\Models\Facility;
 use Illuminate\Http\Request;
 
 class KostController extends Controller
 {
     public function index(Request $request)
     {
-        // Hanya ambil kost yang sudah disetujui oleh admin
-        $query = Kost::where('status', 'approved')->with(['images', 'facilities']);
+        // Hanya ambil kost yang disetujui dan memiliki langganan tahunan aktif
+        $query = Kost::published()->with(['images', 'facilities']);
 
         // 1. Pencarian berdasarkan Nama Kost atau Alamat
         if ($request->filled('search')) {
             $search = $request->search;
-            $query->where(function($q) use ($search) {
+            $query->where(function ($q) use ($search) {
                 $q->where('name', 'like', "%{$search}%")
                   ->orWhere('address', 'like', "%{$search}%");
             });
@@ -49,16 +47,19 @@ class KostController extends Controller
             $query->latest();
         }
 
-        // Ambil data dengan pagination (9 item per halaman) agar tetap rapi
+        // Ambil data dengan pagination agar tetap rapi
         $kosts = $query->paginate(12)->withQueryString();
 
         return view('kost.index', compact('kosts'));
     }
 
-    // Fungsi detail kost yang sudah kita buat sebelumnya
+    // Fungsi detail kost publik (hanya bisa diakses jika kost aktif/published)
     public function show($id)
     {
-        $kost = Kost::with(['images', 'facilities', 'user'])->where('status', 'approved')->findOrFail($id);
+        $kost = Kost::published()
+            ->with(['images', 'facilities', 'user'])
+            ->findOrFail($id);
+
         return view('kost.show', compact('kost'));
     }
 }

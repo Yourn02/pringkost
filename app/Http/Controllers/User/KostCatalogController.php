@@ -15,13 +15,13 @@ class KostCatalogController extends Controller
     {
         $userId = Auth::id();
 
-        // Hanya kost yang approved
-        $query = Kost::where('status', 'approved')->with(['images', 'facilities', 'user']);
+        // Hanya kost yang disetujui dan memiliki langganan tahunan aktif
+        $query = Kost::published()->with(['images', 'facilities', 'user']);
 
         // 1. Search nama atau alamat
         if ($request->filled('search')) {
             $search = $request->search;
-            $query->where(function($q) use ($search) {
+            $query->where(function ($q) use ($search) {
                 $q->where('name', 'like', "%{$search}%")
                   ->orWhere('address', 'like', "%{$search}%");
             });
@@ -43,7 +43,7 @@ class KostCatalogController extends Controller
         // 4. Filter fasilitas
         if ($request->filled('facility_id')) {
             $facilityId = $request->facility_id;
-            $query->whereHas('facilities', function($q) use ($facilityId) {
+            $query->whereHas('facilities', function ($q) use ($facilityId) {
                 $q->where('facilities.id', $facilityId);
             });
         }
@@ -78,7 +78,7 @@ class KostCatalogController extends Controller
 
     public function show($id)
     {
-        $kost = Kost::where('status', 'approved')
+        $kost = Kost::published()
             ->with(['images', 'facilities', 'user'])
             ->findOrFail($id);
 

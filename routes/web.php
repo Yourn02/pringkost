@@ -11,11 +11,13 @@ use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Admin\AdminKostController;
 use App\Http\Controllers\Admin\AdminFacilityController;
 use App\Http\Controllers\Admin\AdminUserController;
+use App\Http\Controllers\Admin\AdminSubscriptionController;
 use App\Http\Controllers\Owner\DashboardController as OwnerDashboardController;
 use App\Http\Controllers\Owner\KostController as OwnerKostController;
 use App\Http\Controllers\Owner\BookingController as OwnerBookingController;
 use App\Http\Controllers\Owner\ProfileController as OwnerProfileController;
 use App\Http\Controllers\Owner\NotificationController as OwnerNotificationController;
+use App\Http\Controllers\Owner\SubscriptionController as OwnerSubscriptionController;
 use App\Http\Controllers\User\DashboardController as UserDashboardController;
 use App\Http\Controllers\User\KostCatalogController as UserKostCatalogController;
 use App\Http\Controllers\User\FavoriteController as UserFavoriteController;
@@ -52,6 +54,11 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('/users', [AdminUserController::class, 'index'])->name('users.index');
     Route::get('/users/{id}', [AdminUserController::class, 'show'])->name('users.show');
     Route::patch('/users/{id}/status', [AdminUserController::class, 'updateStatus'])->name('users.status.update');
+
+    Route::get('/subscriptions', [AdminSubscriptionController::class, 'index'])->name('subscriptions.index');
+    Route::patch('/subscriptions/{id}/approve', [AdminSubscriptionController::class, 'approve'])->name('subscriptions.approve');
+    Route::patch('/subscriptions/{id}/reject', [AdminSubscriptionController::class, 'reject'])->name('subscriptions.reject');
+    Route::patch('/subscriptions/{id}/decision', [AdminSubscriptionController::class, 'updateDecision'])->name('subscriptions.decision');
 });
 
 // Rute khusus untuk Pemilik (Mitra PringKost)
@@ -82,6 +89,9 @@ Route::middleware(['auth', OwnerMiddleware::class])->prefix('owner')->name('owne
     Route::patch('/notifications/{id}/read', [OwnerNotificationController::class, 'markAsRead'])->name('notifications.read');
     Route::post('/notifications/read-all', [OwnerNotificationController::class, 'markAllAsRead'])->name('notifications.readAll');
     Route::delete('/notifications/{id}', [OwnerNotificationController::class, 'destroy'])->name('notifications.destroy');
+
+    Route::get('/subscriptions', [OwnerSubscriptionController::class, 'index'])->name('subscriptions.index');
+    Route::post('/subscriptions', [OwnerSubscriptionController::class, 'store'])->name('subscriptions.store');
 });
 
 // Rute khusus untuk Pengguna / Pencari Kost (Mahasiswa / Umum)

@@ -8,7 +8,8 @@
     <div class="d-flex flex-column flex-md-row md:align-items-center justify-content-between gap-3 mb-4">
         <div>
             <h2 class="h4 fw-bold text-dark mb-1">Manajemen Listing Kost</h2>
-            <p class="text-muted small mb-0">Kelola direktori properti kost se-Pringsewu, tinjau legalitas, dan tentukan status publikasi.</p>
+            <p class="text-muted small mb-0">Kelola direktori properti kost se-Pringsewu, tinjau legalitas, dan tentukan
+                status publikasi.</p>
         </div>
         <div class="d-flex align-items-center gap-2">
             <a href="{{ route('admin.dashboard') }}" class="btn btn-sm btn-outline-secondary rounded-pill px-3">
@@ -21,27 +22,30 @@
     <div class="card border-0 shadow-sm rounded-4 mb-4 bg-white p-2">
         <ul class="nav nav-pills gap-1">
             <li class="nav-item">
-                <a href="{{ route('admin.kosts.index', array_merge(request()->except(['status', 'page']))) }}" 
-                   class="nav-link py-2 px-3 rounded-pill small fw-semibold {{ empty($status) ? 'active bg-dark text-white' : 'text-secondary' }}">
+                <a href="{{ route('admin.kosts.index', array_merge(request()->except(['status', 'page']))) }}"
+                    class="nav-link py-2 px-3 rounded-pill small fw-semibold {{ empty($status) ? 'active bg-dark text-white' : 'text-secondary' }}">
                     Semua Kost <span class="badge bg-light text-dark ms-1">{{ $counts['all'] }}</span>
                 </a>
             </li>
             <li class="nav-item">
-                <a href="{{ route('admin.kosts.index', array_merge(request()->except(['page']), ['status' => 'pending'])) }}" 
-                   class="nav-link py-2 px-3 rounded-pill small fw-semibold {{ $status === 'pending' ? 'active bg-warning text-dark' : 'text-secondary' }}">
-                    <i class="fa-solid fa-clock me-1 text-warning"></i> Menunggu Verifikasi <span class="badge bg-dark-subtle text-dark ms-1">{{ $counts['pending'] }}</span>
+                <a href="{{ route('admin.kosts.index', array_merge(request()->except(['page']), ['status' => 'pending'])) }}"
+                    class="nav-link py-2 px-3 rounded-pill small fw-semibold {{ $status === 'pending' ? 'active bg-warning text-dark' : 'text-secondary' }}">
+                    <i class="fa-solid fa-clock me-1 text-warning"></i> Menunggu Verifikasi <span
+                        class="badge bg-dark-subtle text-dark ms-1">{{ $counts['pending'] }}</span>
                 </a>
             </li>
             <li class="nav-item">
-                <a href="{{ route('admin.kosts.index', array_merge(request()->except(['page']), ['status' => 'approved'])) }}" 
-                   class="nav-link py-2 px-3 rounded-pill small fw-semibold {{ $status === 'approved' ? 'active bg-success text-white' : 'text-secondary' }}">
-                    <i class="fa-solid fa-circle-check me-1 text-success"></i> Disetujui <span class="badge bg-light text-dark ms-1">{{ $counts['approved'] }}</span>
+                <a href="{{ route('admin.kosts.index', array_merge(request()->except(['page']), ['status' => 'approved'])) }}"
+                    class="nav-link py-2 px-3 rounded-pill small fw-semibold {{ $status === 'approved' ? 'active bg-success text-white' : 'text-secondary' }}">
+                    <i class="fa-solid fa-circle-check me-1 text-success"></i> Disetujui <span
+                        class="badge bg-light text-dark ms-1">{{ $counts['approved'] }}</span>
                 </a>
             </li>
             <li class="nav-item">
-                <a href="{{ route('admin.kosts.index', array_merge(request()->except(['page']), ['status' => 'rejected'])) }}" 
-                   class="nav-link py-2 px-3 rounded-pill small fw-semibold {{ $status === 'rejected' ? 'active bg-danger text-white' : 'text-secondary' }}">
-                    <i class="fa-solid fa-circle-xmark me-1 text-danger"></i> Ditolak <span class="badge bg-light text-dark ms-1">{{ $counts['rejected'] }}</span>
+                <a href="{{ route('admin.kosts.index', array_merge(request()->except(['page']), ['status' => 'rejected'])) }}"
+                    class="nav-link py-2 px-3 rounded-pill small fw-semibold {{ $status === 'rejected' ? 'active bg-danger text-white' : 'text-secondary' }}">
+                    <i class="fa-solid fa-circle-xmark me-1 text-danger"></i> Ditolak <span
+                        class="badge bg-light text-dark ms-1">{{ $counts['rejected'] }}</span>
                 </a>
             </li>
         </ul>
@@ -51,12 +55,14 @@
     <div class="card border-0 shadow-sm rounded-4 mb-4 bg-white p-3">
         <form method="GET" action="{{ route('admin.kosts.index') }}" class="row g-2 align-items-center">
             @if(!empty($status))
-                <input type="hidden" name="status" value="{{ $status }}">
+            <input type="hidden" name="status" value="{{ $status }}">
             @endif
             <div class="col-md-5">
                 <div class="input-group">
-                    <span class="input-group-text bg-light border-end-0 text-muted"><i class="fa-solid fa-magnifying-glass"></i></span>
-                    <input type="text" name="search" class="form-control bg-light border-start-0" placeholder="Cari nama kost, alamat, atau nama pemilik..." value="{{ $search }}">
+                    <span class="input-group-text bg-light border-end-0 text-muted"><i
+                            class="fa-solid fa-magnifying-glass"></i></span>
+                    <input type="text" name="search" class="form-control bg-light border-start-0"
+                        placeholder="Cari nama kost, alamat, atau nama pemilik..." value="{{ $search }}">
                 </div>
             </div>
             <div class="col-md-3">
@@ -72,9 +78,9 @@
                     <i class="fa-solid fa-filter me-1"></i> Terapkan Filter
                 </button>
                 @if($search || $type || $status)
-                    <a href="{{ route('admin.kosts.index') }}" class="btn btn-light border px-3" title="Reset Filter">
-                        <i class="fa-solid fa-rotate-left"></i>
-                    </a>
+                <a href="{{ route('admin.kosts.index') }}" class="btn btn-light border px-3" title="Reset Filter">
+                    <i class="fa-solid fa-rotate-left"></i>
+                </a>
                 @endif
             </div>
         </form>
@@ -94,6 +100,7 @@
                         <th>Alamat</th>
                         <th>Status</th>
                         <th>Pengajuan</th>
+                        <th>Masa Aktif</th>
                         <th class="text-end pe-4">Aksi</th>
                     </tr>
                 </thead>
@@ -104,14 +111,18 @@
                         <td>
                             <div class="d-flex align-items-center gap-2.5">
                                 @if($kost->images->isNotEmpty())
-                                    <img src="{{ asset('storage/' . $kost->images->first()->image_path) }}" alt="{{ $kost->name }}" class="rounded-3 object-fit-cover shadow-xs" width="48" height="48">
+                                <img src="{{ asset('storage/' . $kost->images->first()->image_path) }}"
+                                    alt="{{ $kost->name }}" class="rounded-3 object-fit-cover shadow-xs" width="48"
+                                    height="48">
                                 @else
-                                    <div class="rounded-3 bg-light text-muted d-flex align-items-center justify-content-center" style="width: 48px; height: 48px;">
-                                        <i class="fa-solid fa-image"></i>
-                                    </div>
+                                <div class="rounded-3 bg-light text-muted d-flex align-items-center justify-content-center"
+                                    style="width: 48px; height: 48px;">
+                                    <i class="fa-solid fa-image"></i>
+                                </div>
                                 @endif
                                 <div>
-                                    <a href="{{ route('admin.kosts.show', $kost->id) }}" class="fw-bold text-dark text-decoration-none">
+                                    <a href="{{ route('admin.kosts.show', $kost->id) }}"
+                                        class="fw-bold text-dark text-decoration-none">
                                         {{ $kost->name }}
                                     </a>
                                     <div class="text-muted fs-xs">
@@ -133,36 +144,57 @@
                             Rp {{ number_format($kost->price, 0, ',', '.') }}
                         </td>
                         <td>
-                            <div class="text-muted small text-truncate" style="max-width: 170px;" title="{{ $kost->address }}">
+                            <div class="text-muted small text-truncate" style="max-width: 170px;"
+                                title="{{ $kost->address }}">
                                 {{ $kost->address }}
                             </div>
                         </td>
                         <td>
                             <x-admin.status-badge :status="$kost->status" />
                             @if($kost->status === 'rejected' && $kost->rejection_reason)
-                                <div class="text-danger fs-xs mt-1 text-truncate" style="max-width: 130px;" title="{{ $kost->rejection_reason }}">
-                                    Alasan: {{ $kost->rejection_reason }}
-                                </div>
+                            <div class="text-danger fs-xs mt-1 text-truncate" style="max-width: 130px;"
+                                title="{{ $kost->rejection_reason }}">
+                                Alasan: {{ $kost->rejection_reason }}
+                            </div>
                             @endif
                         </td>
                         <td class="text-muted fs-xs">
                             {{ $kost->created_at->format('d/m/Y') }}<br>
                             {{ $kost->created_at->format('H:i') }}
                         </td>
+                        <td>
+                            @if($kost->active_until && $kost->active_until->isFuture())
+                            <span class="badge bg-success-subtle text-success border border-success-subtle fs-xs">
+                                Aktif s/d {{ $kost->active_until->format('d M Y') }}
+                            </span>
+                            @elseif($kost->active_until)
+                            <span class="badge bg-danger-subtle text-danger border border-danger-subtle fs-xs">
+                                Expired ({{ $kost->active_until->format('d M Y') }})
+                            </span>
+                            @else
+                            <span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle fs-xs">
+                                Belum Aktif
+                            </span>
+                            @endif
+                        </td>
                         <td class="text-end pe-4">
                             <div class="d-flex gap-1 justify-content-end">
-                                <a href="{{ route('admin.kosts.show', $kost->id) }}" class="btn btn-sm btn-light border rounded-pill px-2.5" title="Lihat Detail & Foto">
+                                <a href="{{ route('admin.kosts.show', $kost->id) }}"
+                                    class="btn btn-sm btn-light border rounded-pill px-2.5" title="Lihat Detail & Foto">
                                     <i class="fa-solid fa-eye text-secondary"></i>
                                 </a>
                                 @if($kost->status !== 'approved')
-                                    <button type="button" class="btn btn-sm btn-success rounded-pill px-2.5" data-bs-toggle="modal" data-bs-target="#approveModal{{ $kost->id }}" title="Setujui">
-                                        <i class="fa-solid fa-check"></i>
-                                    </button>
+                                <button type="button" class="btn btn-sm btn-success rounded-pill px-2.5"
+                                    data-bs-toggle="modal" data-bs-target="#approveModal{{ $kost->id }}"
+                                    title="Setujui">
+                                    <i class="fa-solid fa-check"></i>
+                                </button>
                                 @endif
                                 @if($kost->status !== 'rejected')
-                                    <button type="button" class="btn btn-sm btn-outline-danger rounded-pill px-2.5" data-bs-toggle="modal" data-bs-target="#rejectModal{{ $kost->id }}" title="Tolak">
-                                        <i class="fa-solid fa-xmark"></i>
-                                    </button>
+                                <button type="button" class="btn btn-sm btn-outline-danger rounded-pill px-2.5"
+                                    data-bs-toggle="modal" data-bs-target="#rejectModal{{ $kost->id }}" title="Tolak">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </button>
                                 @endif
                             </div>
 
@@ -174,20 +206,27 @@
                                             <h5 class="modal-title fw-bold text-success">
                                                 <i class="fa-solid fa-circle-check me-1"></i> Setujui Listing Kost
                                             </h5>
-                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                aria-label="Close"></button>
                                         </div>
                                         <div class="modal-body py-3">
-                                            Apakah Anda yakin ingin menyetujui listing <strong>{{ $kost->name }}</strong>?
+                                            Apakah Anda yakin ingin menyetujui listing
+                                            <strong>{{ $kost->name }}</strong>?
                                             <div class="alert alert-light border small mt-2 mb-0">
-                                                Status akan berubah menjadi <strong>Approved</strong> dan listing kost akan otomatis tayang di halaman pencarian publik PringKost.
+                                                Status akan berubah menjadi <strong>Approved</strong> dan listing kost
+                                                akan otomatis tayang di halaman pencarian publik PringKost.
                                             </div>
                                         </div>
                                         <div class="modal-footer border-top">
-                                            <button type="button" class="btn btn-light rounded-pill px-3" data-bs-dismiss="modal">Batal</button>
-                                            <form action="{{ route('admin.kost.approve', $kost->id) }}" method="POST" class="m-0">
+                                            <button type="button" class="btn btn-light rounded-pill px-3"
+                                                data-bs-dismiss="modal">Batal</button>
+                                            <form action="{{ route('admin.kost.approve', $kost->id) }}" method="POST"
+                                                class="m-0">
                                                 @csrf
                                                 @method('PATCH')
-                                                <button type="submit" class="btn btn-success rounded-pill px-3 fw-bold">Ya, Setujui</button>
+                                                <button type="submit"
+                                                    class="btn btn-success rounded-pill px-3 fw-bold">Ya,
+                                                    Setujui</button>
                                             </form>
                                         </div>
                                     </div>
@@ -197,7 +236,8 @@
                             <!-- Modal Reject -->
                             <div class="modal fade" id="rejectModal{{ $kost->id }}" tabindex="-1" aria-hidden="true">
                                 <div class="modal-dialog modal-dialog-centered text-start">
-                                    <form action="{{ route('admin.kost.reject', $kost->id) }}" method="POST" class="m-0">
+                                    <form action="{{ route('admin.kost.reject', $kost->id) }}" method="POST"
+                                        class="m-0">
                                         @csrf
                                         @method('PATCH')
                                         <div class="modal-content border-0 shadow rounded-4">
@@ -205,18 +245,27 @@
                                                 <h5 class="modal-title fw-bold text-danger">
                                                     <i class="fa-solid fa-circle-xmark me-1"></i> Tolak Listing Kost
                                                 </h5>
-                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                    aria-label="Close"></button>
                                             </div>
                                             <div class="modal-body py-3">
-                                                <p class="mb-2">Anda akan menolak pengajuan properti <strong>{{ $kost->name }}</strong>.</p>
+                                                <p class="mb-2">Anda akan menolak pengajuan properti
+                                                    <strong>{{ $kost->name }}</strong>.
+                                                </p>
                                                 <div class="mb-2">
-                                                    <label class="form-label small fw-bold text-dark">Alasan Penolakan</label>
-                                                    <textarea name="rejection_reason" class="form-control rounded-3" rows="3" placeholder="Sebutkan alasan penolakan agar pemilik kost dapat memperbaiki informasinya..."></textarea>
+                                                    <label class="form-label small fw-bold text-dark">Alasan
+                                                        Penolakan</label>
+                                                    <textarea name="rejection_reason" class="form-control rounded-3"
+                                                        rows="3"
+                                                        placeholder="Sebutkan alasan penolakan agar pemilik kost dapat memperbaiki informasinya..."></textarea>
                                                 </div>
                                             </div>
                                             <div class="modal-footer border-top">
-                                                <button type="button" class="btn btn-light rounded-pill px-3" data-bs-dismiss="modal">Batal</button>
-                                                <button type="submit" class="btn btn-danger rounded-pill px-3 fw-bold">Tolak Listing</button>
+                                                <button type="button" class="btn btn-light rounded-pill px-3"
+                                                    data-bs-dismiss="modal">Batal</button>
+                                                <button type="submit"
+                                                    class="btn btn-danger rounded-pill px-3 fw-bold">Tolak
+                                                    Listing</button>
                                             </div>
                                         </div>
                                     </form>
@@ -226,7 +275,7 @@
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="9" class="text-center py-5">
+                        <td colspan="10" class="text-center py-5">
                             <div class="py-4 text-muted">
                                 <i class="fa-solid fa-magnifying-glass fs-2 mb-2 text-secondary opacity-50"></i>
                                 <h6 class="fw-bold text-dark">Tidak Ada Data Listing Kost Ditemukan</h6>
